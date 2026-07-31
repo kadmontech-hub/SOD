@@ -1,14 +1,17 @@
 {
-  "name": "sod-ecosystem-mvp",
-  "version": "1.0.0",
+  "name": "sod-ecosystem",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "SØD Ecosystem immersive web app MVP",
+  "description": "SØD Ecosystem Visual MVP — immersive Mental Clarity Agent experience, GitHub and Vercel ready",
   "scripts": {
-    "start": "node server.mjs",
     "dev": "node --watch server.mjs",
-    "test": "node tests/domain.mjs && node tests/smoke.mjs",
-    "check": "node --check server.mjs && node --check public/js/app.js && node --check public/js/views.js && node --check public/js/hub-scene.js"
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "vercel-build": "npm run build",
+    "check": "node --check server.mjs && node --check public/js/app.js && node --check public/js/views.js && node --check public/js/hub-scene.js && node --check public/js/api.js && node --check api/health.mjs && node --check api/dialogue.mjs",
+    "test": "npm run build && node tests/domain.mjs && node tests/visual.mjs && node tests/smoke.mjs && node tests/vercel.mjs",
+    "validate": "npm run check && npm test"
   },
   "engines": {
     "node": ">=20"
