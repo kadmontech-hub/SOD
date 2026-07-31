@@ -5,6 +5,7 @@ const defaults={
   settings:{audio:false,motion:true,quality:'auto',gyro:false,highContrast:false,reduceEffects:false,ambientVolume:.35},
   journey:{completedDays:[],startedAt:null},
   collection:{seeds:[],pieces:[]},
+  codes:[],
   dialogue:[],
   lastRoute:'/'
 };

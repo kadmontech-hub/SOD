@@ -15,25 +15,27 @@ export const levelDefinitions = [
 ];
 
 const universeSpecs = [
-  ['hablar-con-sod','Hablar con SØD','Conversación reflexiva y contextual con SØD','Ø','#8B5CFF','Convertí una pregunta difusa en una comprensión aplicable.'],
-  ['habitos','Hábitos','Prácticas, seguimiento y repetición consciente','↻','#5BE39D','Repetir no es volver al mismo lugar: es integrar otra capa.'],
-  ['claridad','Claridad','Preguntas, orden mental y reinterpretación','◉','#00D9FF','Separá hechos, interpretaciones y decisiones.'],
-  ['enfoque','Enfoque','Priorización, intención y ejecución','⌖','#247CFF','La atención es una forma de energía dirigida.'],
-  ['conocimiento','Conocimiento','Biblioteca, códigos, piezas y aprendizajes','⌘','#D9A95B','La información cambia cuando encuentra contexto.'],
-  ['comunidad','Comunidad','Interacción social, eventos, aportes y pertenencia','∞','#FF79C6','La conciencia individual también se prueba en relación.'],
-  ['proposito','Propósito','Dirección personal, decisiones y construcción','△','#FF735A','El propósito se reconoce en las decisiones que sostenés.']
+  {slug:'sod',title:'Hablar con SØD',shortDescription:'Ordená lo que ocupa tu mente y convertí confusión en una comprensión posible.',humanNeed:'Necesito comprender qué pienso, qué siento o qué debería hacer.',entryQuestion:'¿Qué está ocupando tu mente en este momento?',icon:'Ø',color:'#79E8FF',message:'No vine a decidir por vos. Vine a ayudarte a observar mejor.',visual:'/assets/sod-visual/035.png',destination:'/universos/sod',type:'transformational'},
+  {slug:'seeds',title:'Semillas',shortDescription:'Descubrí y cultivá comprensiones canónicas capaces de transformar tu manera de pensar.',humanNeed:'Necesito recordar e integrar aquello que comprendí.',entryQuestion:'¿Qué comprensión necesitás volver a cultivar hoy?',icon:'✦',color:'#69E9A5',message:'Las Semillas ya existen. Tu recorrido determina cuándo estás preparado para descubrirlas.',visual:'/assets/sod-visual/036.png',destination:'/semillas',type:'cultivation'},
+  {slug:'habits',title:'Hábitos',shortDescription:'Construí acciones repetibles que sostengan la vida que querés crear.',humanNeed:'Necesito sostener aquello que sé que me hace bien.',entryQuestion:'¿Qué pequeño paso querés repetir hoy?',icon:'↻',color:'#8BE07D',message:'La disciplina no es castigo. Es una estructura que protege lo que elegiste.',visual:'/assets/sod-visual/059.png',destination:'/universos/habits',type:'cultivation'},
+  {slug:'library',title:'Biblioteca',shortDescription:'Encontrá conocimiento transformador sin perderte en el exceso de información.',humanNeed:'Necesito comprender algo con profundidad y contexto.',entryQuestion:'¿Qué necesitás comprender hoy?',icon:'⌑',color:'#D9A95B',message:'La información se vuelve sabiduría cuando modifica una forma de observar.',visual:'/assets/sod-visual/039.png',destination:'/biblioteca',type:'knowledge'},
+  {slug:'dreams',title:'Mapa de Sueños',shortDescription:'Convertí tu visión personal en un horizonte visible y evolutivo.',humanNeed:'Necesito recordar hacia dónde quiero ir y por qué.',entryQuestion:'¿Qué querés construir realmente?',icon:'✧',color:'#80B7FF',message:'Un sueño deja de ser niebla cuando empieza a ordenar decisiones.',visual:'/assets/sod-visual/052.png',destination:'/universos/dreams',type:'orientation'},
+  {slug:'elements33',title:'Elementos 33',shortDescription:'Explorá los principios universales que estructuran el desarrollo humano.',humanNeed:'Necesito un mapa para comprender mi proceso de evolución.',entryQuestion:'¿Qué aspecto de tu conciencia querés desarrollar?',icon:'◈',color:'#A77BFF',message:'No coleccionás piezas. Descubrís principios que cambian la lectura de tu propia historia.',visual:'/assets/sod-visual/037.png',destination:'/elementos',type:'philosophical-core'},
+  {slug:'identity',title:'Identidad',shortDescription:'Reconocé quién sos hoy y elegí cómo querés ser acompañado.',humanNeed:'Necesito actualizar la historia que cuento sobre mí.',entryQuestion:'¿Quién sos hoy?',icon:'◐',color:'#D8EDFF',message:'Una identidad útil puede evolucionar sin negar lo que alguna vez necesitó ser.',visual:'/assets/sod-visual/055.png',destination:'/perfil',type:'orientation'},
+  {slug:'observatory',title:'Observatorio',shortDescription:'Contemplá las relaciones entre tus decisiones, Semillas, Códigos, hábitos y caminos.',humanNeed:'Necesito reconocer en quién me estoy convirtiendo.',entryQuestion:'¿En quién me estoy convirtiendo?',icon:'✺',color:'#7EF0D6',message:'No muestra cuánto hiciste. Muestra qué historia cuenta todo lo que viviste.',visual:'/assets/sod-visual/038.png',destination:'/observatorio',type:'meta-universe'},
+  {slug:'forge',title:'La Forja',shortDescription:'Descubrí recursos cuidadosamente seleccionados para dar un próximo paso.',humanNeed:'Necesito una herramienta confiable para continuar.',entryQuestion:'¿Qué necesitás para dar el próximo paso?',icon:'◇',color:'#E1B76E',message:'Los recursos son medios. La transformación sigue perteneciendo al usuario.',visual:'/assets/sod-visual/046.png',destination:'/marketplace',type:'resource-layer'}
 ];
 
 export const universes = universeSpecs.map((u,index)=>({
-  id:`universe-${index+1}`,slug:u[0],title:u[1],shortDescription:u[2],icon:u[3],color:u[4],message:u[5],
-  longDescription:`${u[2]}. Este universo propone una experiencia breve de observación, práctica e integración. No busca darte una respuesta prefabricada: busca mejorar la calidad de la pregunta desde la cual decidís.`,
+  id:`universe-${index+1}`,...u,
+  longDescription:`${u.shortDescription} Este universo responde a una necesidad humana concreta y conserva el control, el contexto y la autonomía del usuario.`,
   levelRequired:0,status:'active',
   practices:[
-    {title:'Observación',duration:'3 min',instruction:'Nombrá sin explicar qué está ocurriendo ahora.'},
-    {title:'Distinción',duration:'5 min',instruction:'Separá el hecho, tu interpretación y la acción posible.'},
-    {title:'Integración',duration:'7 min',instruction:'Elegí una decisión pequeña que vuelva visible la comprensión.'}
+    {title:'Observar',duration:'3 min',instruction:'Nombrá qué está ocurriendo sin cerrar todavía una explicación.'},
+    {title:'Distinguir',duration:'5 min',instruction:'Separá hechos, interpretaciones, emociones, valores e incertidumbres.'},
+    {title:'Integrar',duration:'7 min',instruction:'Elegí una acción o una observación que permita verificar si algo cambió.'}
   ],
-  messages:[u[5],'Lo que no se observa suele decidir en silencio.','La comprensión se completa cuando modifica una acción.']
+  messages:[u.message,'La claridad no es tener todas las respuestas. Es reducir suficiente ruido para poder actuar.','La unidad mínima de valor no es la conversación. Es la transformación.']
 }));
 
 const seedSpecs = [
@@ -57,17 +59,24 @@ const seedSpecs = [
   ['Ø no es ausencia: es posibilidad','El vacío previo a una forma contiene más opciones que la forma ya fijada.','Antes de responder, dejá un espacio de tres respiraciones.',['origen','posibilidad']]
 ];
 
-export const seeds = seedSpecs.map((s,i)=>({id:`seed-${i+1}`,number:i+1,title:s[0],interpretation:s[1],application:s[2],keywords:s[3],glyph:i%5===0?'Ø':elementDefinitions[i%5].glyph,element:elementDefinitions[i%5].key}));
+export const seeds = seedSpecs.map((s,i)=>({id:`seed-${i+1}`,number:i+1,title:s[0],interpretation:s[1],application:s[2],keywords:s[3],glyph:i%5===0?'Ø':elementDefinitions[i%5].glyph,element:elementDefinitions[i%5].key,image:['/assets/sod-visual/056.png','/assets/sod-visual/057.png','/assets/sod-visual/027.png','/assets/sod-visual/041.png'][i%4],state:i<4?'discovered':'latent'}));
 
 export const libraryItems = [
-  {id:'lib-1',type:'Código',title:'Todo es información',description:'Marco inicial para distinguir datos, interpretación y sentido.',duration:'8 min',seedId:'seed-5'},
+  {id:'lib-1',type:'Marco',title:'Todo es información',description:'Marco inicial para distinguir datos, interpretación y sentido.',duration:'8 min',seedId:'seed-5'},
   {id:'lib-2',type:'Práctica',title:'La pausa entre estímulo y respuesta',description:'Un protocolo breve para recuperar capacidad de elección.',duration:'6 min',seedId:'seed-18'},
   {id:'lib-3',type:'Mapa',title:'Hecho · Interpretación · Acción',description:'Herramienta para ordenar decisiones bajo presión.',duration:'10 min',seedId:'seed-2'},
   {id:'lib-4',type:'Ensayo',title:'La realidad es fractal',description:'Patrones que reaparecen en escalas personales y colectivas.',duration:'14 min',seedId:'seed-11'},
   {id:'lib-5',type:'Audio',title:'Volver al cuerpo',description:'Recorrido guiado para detectar información somática.',duration:'9 min',seedId:'seed-8'},
   {id:'lib-6',type:'Diagrama',title:'Arquitectura de atención',description:'Cómo el entorno compite por la energía disponible.',duration:'12 min',seedId:'seed-1'},
   {id:'lib-7',type:'Práctica',title:'Diseñar una versión mínima',description:'Transformar intención en comportamiento ejecutable.',duration:'7 min',seedId:'seed-4'},
-  {id:'lib-8',type:'Código',title:'Ø: puerta y origen',description:'Vacío, interrupción y posibilidad antes de la forma.',duration:'11 min',seedId:'seed-18'}
+  {id:'lib-8',type:'Principio',title:'Ø: puerta y origen',description:'Vacío, interrupción y posibilidad antes de la forma.',duration:'11 min',seedId:'seed-18'}
+];
+
+
+export const sampleCodes = [
+  {id:'SOD-000001',title:'El momento en que distinguiste el hecho del miedo',type:'Comprensión',depth:'Fundacional',date:'Hoy',summary:'Una confusión dejó de ser una masa única y se convirtió en partes observables.',visual:'/assets/sod-visual/042.png',linkedSeedIds:['seed-2']},
+  {id:'SOD-000002',title:'La decisión que abrió un camino',type:'Decisión',depth:'Raro',date:'Hace 3 días',summary:'Elegiste una acción reversible en lugar de esperar una certeza imposible.',visual:'/assets/sod-visual/044.png',linkedSeedIds:['seed-16']},
+  {id:'SOD-000003',title:'Siete días sosteniendo una intención',type:'Hábito',depth:'Infrecuente',date:'Hace 2 semanas',summary:'La repetición dejó evidencia de una identidad que comenzaba a actualizarse.',visual:'/assets/sod-visual/043.png',linkedSeedIds:['seed-4']}
 ];
 
 export const journeyDays = Array.from({length:14},(_,i)=>({
@@ -104,7 +113,7 @@ export function createElementPieces(){
           phrase:`${level.meaning}: una lectura de ${element.name.toLowerCase()} en movimiento.`,
           interpretation:`Esta pieza trabaja ${element.description.toLowerCase()} desde el nivel ${level.label}. Su función es abrir una lectura, no cerrar una doctrina.`,
           practicalApplication:`Observá durante el día dónde aparece el patrón ${number}. Registrá una situación, una interpretación y una acción posible.`,
-          concept:`Código ${element.glyph}${String(number).padStart(2,'0')}`,
+          concept:`Pieza ${element.glyph}${String(number).padStart(2,'0')}`,
           shortDescription:`Pieza ${number} de 33 · ${level.label}`,
           palette:[element.color,'#030711','#F3F7FB'],symbol:element.glyph,geometricMotif:['círculo','espiral','retícula','eje','fractura'][number%5],
           keywords:[element.key,level.key,'información','integración'],edition:'Genesis',rarity:level.key==='sod2'?'Origen':level.key==='sod'?'Puerta':level.key==='derash'?'Patrón':'Base',supply:null,status:'available'

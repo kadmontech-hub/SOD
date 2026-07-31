@@ -1,4 +1,4 @@
-const CACHE = 'sod-shell-v1';
+const CACHE = 'sod-shell-v2';
 const SHELL = ['/', '/index.html', '/styles.css', '/manifest.webmanifest', '/offline.html', '/js/app.js', '/js/views.js', '/js/content.js', '/js/store.js', '/js/api.js', '/js/router.js', '/js/hub-scene.js', '/js/audio.js'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));

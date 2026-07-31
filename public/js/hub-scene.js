@@ -9,7 +9,8 @@ export class HubScene{
   constructor(canvas,{settings,onSelect,onHover,onOrb,onQuality}={}){
     this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});this.settings=settings||{};this.onSelect=onSelect;this.onHover=onHover;this.onOrb=onOrb;this.onQuality=onQuality;
     this.yaw=0;this.pitch=0;this.targetYaw=0;this.targetPitch=0;this.dragging=false;this.pointer={x:0,y:0};this.hovered=null;this.running=true;this.last=performance.now();this.fps=[];this.gyroEnabled=false;this.baseOrientation=null;
-    this.hotspots=universes.map((u,i)=>({...u,yaw:-150+i*50,pitch:i%2===0?2:-6}));
+    this.hotspots=universes.map((u,i)=>({...u,yaw:-160+i*40,pitch:i%3===0?3:i%3===1?-5:0}));
+    this.bg=new Image();this.bg.decoding='async';this.bg.src='/assets/sod-visual/014.png';
     this.stars=this.makeStars(this.chooseParticleCount());this.bind();this.resize();this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(canvas);this.frame=requestAnimationFrame(t=>this.render(t));
   }
   chooseParticleCount(){const q=this.settings.quality||'auto';if(q==='low')return 90;if(q==='high')return 360;const memory=navigator.deviceMemory||4;return memory<=2?100:memory>=8?320:210}
@@ -34,13 +35,22 @@ export class HubScene{
   activateAt(x,y){const orbD=Math.hypot(x-this.w/2,y-this.h/2);if(orbD<92){ambient.tone(520,.14);this.onOrb?.();return}let candidate=null,min=Infinity;for(const h of this.hotspots){const p=this.project(h.yaw,h.pitch);if(!p)continue;const d=Math.hypot(x-p.x,y-p.y);if(d<56&&d<min){candidate=h;min=d}}if(candidate)this.select(candidate)}
   select(h){ambient.tone(660,.12);this.onSelect?.(h)}
   drawBackground(t){
-    const c=this.ctx,w=this.w,h=this.h;const g=c.createRadialGradient(w*.5,h*.42,0,w*.5,h*.5,Math.max(w,h)*.8);g.addColorStop(0,'#0a2141');g.addColorStop(.35,'#071323');g.addColorStop(1,'#01040a');c.fillStyle=g;c.fillRect(0,0,w,h);
-    const horizon=h*.62+this.pitch*2;c.strokeStyle='rgba(0,217,255,.10)';c.lineWidth=1;
-    for(let i=0;i<9;i++){c.beginPath();const ry=(i+1)*38;c.ellipse(w/2,horizon,Math.max(120,ry*2.6),ry*.42,0,0,Math.PI*2);c.stroke()}
-    for(let i=-10;i<=10;i++){const angle=rad(i*13-this.yaw*.15);c.beginPath();c.moveTo(w/2,horizon);c.lineTo(w/2+Math.sin(angle)*w*1.2,horizon+Math.cos(angle)*h*.9);c.stroke()}
+    const c=this.ctx,w=this.w,h=this.h;
+    c.fillStyle='#01040a';c.fillRect(0,0,w,h);
+    if(this.bg.complete&&this.bg.naturalWidth){
+      const scale=Math.max(w/this.bg.naturalWidth,h/this.bg.naturalHeight)*1.08;
+      const dw=this.bg.naturalWidth*scale,dh=this.bg.naturalHeight*scale;
+      const panX=(normAngle(this.yaw)/180)*(dw-w)*.42;
+      const panY=(this.pitch/60)*(dh-h)*.28;
+      c.save();c.globalAlpha=.98;c.drawImage(this.bg,(w-dw)/2-panX,(h-dh)/2+panY,dw,dh);c.restore();
+      const shade=c.createLinearGradient(0,0,0,h);shade.addColorStop(0,'rgba(1,4,10,.18)');shade.addColorStop(.55,'rgba(1,4,10,.02)');shade.addColorStop(1,'rgba(1,4,10,.58)');c.fillStyle=shade;c.fillRect(0,0,w,h);
+    }else{
+      const g=c.createRadialGradient(w*.5,h*.42,0,w*.5,h*.5,Math.max(w,h)*.8);g.addColorStop(0,'#0a2141');g.addColorStop(.35,'#071323');g.addColorStop(1,'#01040a');c.fillStyle=g;c.fillRect(0,0,w,h);
+    }
     const reduced=this.settings.motion===false||matchMedia('(prefers-reduced-motion: reduce)').matches;
-    for(const s of this.stars){const p=this.project(s.yaw,s.pitch);if(!p)continue;const pulse=reduced?1:(.7+.3*Math.sin(t*.0012+s.phase));c.fillStyle=`rgba(${s.color},${s.alpha*pulse*p.depth})`;c.beginPath();c.arc(p.x,p.y,s.size*(.5+p.depth),0,Math.PI*2);c.fill()}
+    for(const s of this.stars){const p=this.project(s.yaw,s.pitch);if(!p)continue;const pulse=reduced?1:(.7+.3*Math.sin(t*.0012+s.phase));c.fillStyle=`rgba(${s.color},${s.alpha*pulse*p.depth*.62})`;c.beginPath();c.arc(p.x,p.y,s.size*(.5+p.depth),0,Math.PI*2);c.fill()}
   }
+
   drawOrb(t){
     const c=this.ctx,x=this.w/2,y=this.h/2;const reduced=this.settings.motion===false||matchMedia('(prefers-reduced-motion: reduce)').matches;const breathe=reduced?1:1+Math.sin(t*.0018)*.035;const r=Math.min(86,Math.max(58,this.w*.065))*breathe;
     c.save();c.translate(x,y);for(let i=4;i>=1;i--){c.beginPath();c.arc(0,0,r+i*12,0,Math.PI*2);c.strokeStyle=`rgba(0,217,255,${.02*i})`;c.lineWidth=1;c.stroke()}
